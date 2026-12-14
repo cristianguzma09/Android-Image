@@ -3,4 +3,12 @@
     <string name="menu_titulo">Menú</string>
     <string name="btn_tomar_foto">Tomar Fotografía</string>
     <string name="btn_listado">Listado de Fotos</string>
+    <string name="formulario_titulo">Formulario</string>
+    <string name="listado_titulo">Listado de Fotos</string>
+    <string name="hint_nombre">Nombre</string>
+    <string name="hint_descripcion">Descripción</string>
+    <string name="btn_guardar">Guardar</string>
+    <string name="btn_cancelar">Cancelar</string>
+    <string name="btn_aceptar">Aceptar</string>
+    <string name="listado_vacio">Aún no hay fotos guardadas</string>
 </resources>

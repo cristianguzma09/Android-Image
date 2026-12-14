@@ -16,5 +16,16 @@
             </intent-filter>
         </activity>
 
+        <!-- Pantallas secundarias: exported="false" porque solo las abre esta misma app -->
+        <activity
+            android:name=".FormularioActivity"
+            android:exported="false"
+            android:label="@string/formulario_titulo" />
+
+        <activity
+            android:name=".ListadoActivity"
+            android:exported="false"
+            android:label="@string/listado_titulo" />
+
     </application>
 </manifest>
