@@ -15,4 +15,8 @@
     <string name="error_crear_archivo">No se pudo crear el archivo de la foto</string>
     <string name="sin_app_camara">No hay una aplicación de cámara disponible</string>
     <string name="foto_cancelada">Fotografía cancelada</string>
+    <string name="error_nombre_vacio">Ingresa un nombre</string>
+    <string name="error_descripcion_vacia">Ingresa una descripción</string>
+    <string name="foto_guardada">Fotografía guardada</string>
+    <string name="error_guardar">No se pudo guardar la fotografía</string>
 </resources>
