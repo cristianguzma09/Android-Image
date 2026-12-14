@@ -3,6 +3,7 @@ package com.cristianguzman.fotos;
 import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -13,10 +14,14 @@ import androidx.appcompat.app.AppCompatActivity;
 import java.io.File;
 
 /**
- * Pantalla "Formulario": muestra la foto recien tomada y pide nombre y descripcion.
- * Al presionar Guardar, se guarda la RUTA de la imagen en SQLite.
+ * Pantalla "Formulario". Tiene dos modos:
+ * - Nuevo: llega desde la camara con la ruta de la foto; pide nombre y descripcion y guarda en SQLite.
+ * - Consulta: llega desde el Listado con el id de la foto; muestra sus datos y solo tiene "Aceptar".
  */
 public class FormularioActivity extends AppCompatActivity {
+
+    /** Clave del extra con el id de la foto a consultar (modo consulta). */
+    public static final String EXTRA_ID_FOTO = "id_foto";
 
     private String rutaFoto;
     private EditText etNombre;
@@ -36,15 +41,37 @@ public class FormularioActivity extends AppCompatActivity {
         Button btnGuardar = findViewById(R.id.btnGuardar);
         Button btnCancelar = findViewById(R.id.btnCancelar);
 
-        // Leemos el "extra" que envio el Menu dentro del Intent
-        rutaFoto = getIntent().getStringExtra(MainActivity.EXTRA_RUTA_FOTO);
-        if (rutaFoto != null) {
-            Bitmap foto = ImagenUtils.cargarImagen(rutaFoto, 1024, 1024);
-            imgFoto.setImageBitmap(foto);
+        long idFoto = getIntent().getLongExtra(EXTRA_ID_FOTO, -1);
+
+        if (idFoto != -1) {
+            // ---- Modo consulta (viene del Listado) ----
+            Foto foto = dbHelper.obtenerFotoPorId(idFoto);
+            if (foto == null) {
+                finish();
+                return;
+            }
+            setTitle(foto.getNombre());
+            rutaFoto = foto.getRuta();
+            etNombre.setText(foto.getNombre());
+            etDescripcion.setText(foto.getDescripcion());
+            // Solo lectura: no se puede editar
+            etNombre.setEnabled(false);
+            etDescripcion.setEnabled(false);
+            btnCancelar.setVisibility(View.GONE);
+            btnGuardar.setText(R.string.btn_aceptar);
+            btnGuardar.setOnClickListener(v -> finish());
+        } else {
+            // ---- Modo nuevo (viene de la camara) ----
+            // Leemos el "extra" que envio el Menu dentro del Intent
+            rutaFoto = getIntent().getStringExtra(MainActivity.EXTRA_RUTA_FOTO);
+            btnGuardar.setOnClickListener(v -> guardar());
+            btnCancelar.setOnClickListener(v -> cancelar());
         }
 
-        btnGuardar.setOnClickListener(v -> guardar());
-        btnCancelar.setOnClickListener(v -> cancelar());
+        if (rutaFoto != null) {
+            Bitmap bitmap = ImagenUtils.cargarImagen(rutaFoto, 1024, 1024);
+            imgFoto.setImageBitmap(bitmap);
+        }
     }
 
     /** Valida los campos y guarda nombre, descripcion y ruta en SQLite. */

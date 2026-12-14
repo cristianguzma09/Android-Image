@@ -5,19 +5,31 @@
     android:orientation="vertical"
     android:padding="16dp">
 
-    <!-- En la Etapa 5 este texto se reemplaza por un RecyclerView con las fotos -->
-    <TextView
-        android:id="@+id/tvVacio"
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:gravity="center"
-        android:text="@string/listado_vacio" />
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvFotos"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Se muestra solo cuando la tabla esta vacia -->
+        <TextView
+            android:id="@+id/tvVacio"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="@string/listado_vacio"
+            android:visibility="gone" />
+    </FrameLayout>
 
     <Button
         android:id="@+id/btnAceptar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
         android:text="@string/btn_aceptar" />
 
 </LinearLayout>
