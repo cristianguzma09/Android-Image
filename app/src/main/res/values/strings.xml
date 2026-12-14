@@ -11,4 +11,8 @@
     <string name="btn_cancelar">Cancelar</string>
     <string name="btn_aceptar">Aceptar</string>
     <string name="listado_vacio">Aún no hay fotos guardadas</string>
+    <string name="permiso_camara_negado">Se necesita el permiso de cámara para tomar fotos</string>
+    <string name="error_crear_archivo">No se pudo crear el archivo de la foto</string>
+    <string name="sin_app_camara">No hay una aplicación de cámara disponible</string>
+    <string name="foto_cancelada">Fotografía cancelada</string>
 </resources>

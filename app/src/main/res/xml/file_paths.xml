@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Carpetas que el FileProvider puede compartir.
+     external-files-path = getExternalFilesDir(), carpeta privada de la app (no requiere permiso de almacenamiento). -->
+<paths>
+    <external-files-path
+        name="fotos"
+        path="Pictures/" />
+</paths>

@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Permiso peligroso: ademas de declararlo aqui, se pide al usuario en tiempo de ejecucion -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- La app usa camara, pero no exige que el dispositivo tenga una para instalarse -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+
     <application
         android:allowBackup="true"
         android:label="@string/app_name"
@@ -26,6 +34,17 @@
             android:name=".ListadoActivity"
             android:exported="false"
             android:label="@string/listado_titulo" />
+
+        <!-- FileProvider: comparte de forma segura un archivo de la app con la app de Camara -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
 
     </application>
 </manifest>
