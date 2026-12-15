@@ -6,7 +6,6 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -16,7 +15,7 @@ import java.util.List;
  * Pantalla "Listado de Fotos": se alimenta de SQLite y muestra las fotos en un RecyclerView.
  * Al tocar una foto se abre el Formulario en modo consulta.
  */
-public class ListadoActivity extends AppCompatActivity {
+public class ListadoActivity extends BaseActivity {
 
     private FotosDbHelper dbHelper;
     private RecyclerView rvFotos;
@@ -26,6 +25,7 @@ public class ListadoActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_listado);
+        configurarPantalla(true);
 
         dbHelper = new FotosDbHelper(this);
         rvFotos = findViewById(R.id.rvFotos);

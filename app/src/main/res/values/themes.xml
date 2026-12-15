@@ -1,3 +1,5 @@
 <resources>
-    <style name="Theme.AndroidImage" parent="Theme.MaterialComponents.DayNight.DarkActionBar" />
+    <!-- NoActionBar: quitamos la barra automatica y usamos nuestra propia Toolbar en cada layout,
+         asi controlamos su posicion respecto a la barra de estado (edge-to-edge). -->
+    <style name="Theme.AndroidImage" parent="Theme.MaterialComponents.DayNight.NoActionBar" />
 </resources>

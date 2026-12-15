@@ -9,7 +9,8 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
+
+import androidx.activity.OnBackPressedCallback;
 
 import java.io.File;
 
@@ -18,7 +19,7 @@ import java.io.File;
  * - Nuevo: llega desde la camara con la ruta de la foto; pide nombre y descripcion y guarda en SQLite.
  * - Consulta: llega desde el Listado con el id de la foto; muestra sus datos y solo tiene "Aceptar".
  */
-public class FormularioActivity extends AppCompatActivity {
+public class FormularioActivity extends BaseActivity {
 
     /** Clave del extra con el id de la foto a consultar (modo consulta). */
     public static final String EXTRA_ID_FOTO = "id_foto";
@@ -32,6 +33,7 @@ public class FormularioActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_formulario);
+        configurarPantalla(true);
 
         dbHelper = new FotosDbHelper(this);
 
@@ -66,6 +68,13 @@ public class FormularioActivity extends AppCompatActivity {
             rutaFoto = getIntent().getStringExtra(MainActivity.EXTRA_RUTA_FOTO);
             btnGuardar.setOnClickListener(v -> guardar());
             btnCancelar.setOnClickListener(v -> cancelar());
+            // El boton "atras" (o la flecha) tambien cancela y borra la foto no guardada
+            getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+                @Override
+                public void handleOnBackPressed() {
+                    cancelar();
+                }
+            });
         }
 
         if (rutaFoto != null) {

@@ -12,7 +12,6 @@ import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 
@@ -27,7 +26,7 @@ import java.util.Locale;
  * - "Tomar Fotografia": pide permiso, abre la camara y luego el Formulario con la foto.
  * - "Listado de Fotos": abre el listado.
  */
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends BaseActivity {
 
     /** Clave del extra con el que se envia la ruta de la foto al Formulario. */
     public static final String EXTRA_RUTA_FOTO = "ruta_foto";
@@ -65,6 +64,7 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         // Conecta esta Activity con su diseno XML (res/layout/activity_main.xml)
         setContentView(R.layout.activity_main);
+        configurarPantalla(false);
 
         Button btnTomarFoto = findViewById(R.id.btnTomarFoto);
         Button btnListado = findViewById(R.id.btnListado);

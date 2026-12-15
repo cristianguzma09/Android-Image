@@ -1,41 +1,63 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/raiz"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="16dp">
+    android:orientation="vertical">
 
-    <!-- Aqui se mostrara la foto tomada (Etapa 3) -->
-    <ImageView
-        android:id="@+id/imgFoto"
+    <include layout="@layout/toolbar" />
+
+    <!-- ScrollView: si la pantalla es pequena o se abre el teclado, el contenido se desplaza -->
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="220dp"
-        android:background="#DDDDDD"
-        android:contentDescription="@string/formulario_titulo"
-        android:scaleType="centerCrop" />
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
 
-    <EditText
-        android:id="@+id/etNombre"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:hint="@string/hint_nombre"
-        android:inputType="textCapSentences" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-    <EditText
-        android:id="@+id/etDescripcion"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:hint="@string/hint_descripcion"
-        android:inputType="textMultiLine"
-        android:minLines="3" />
+            <!-- adjustViewBounds + maxHeight: la foto conserva su proporcion sin ocupar toda la pantalla -->
+            <ImageView
+                android:id="@+id/imgFoto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:adjustViewBounds="true"
+                android:background="#DDDDDD"
+                android:contentDescription="@string/formulario_titulo"
+                android:maxHeight="360dp"
+                android:minHeight="160dp"
+                android:scaleType="fitCenter" />
 
+            <EditText
+                android:id="@+id/etNombre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:hint="@string/hint_nombre"
+                android:inputType="textCapSentences" />
+
+            <EditText
+                android:id="@+id/etDescripcion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="top"
+                android:hint="@string/hint_descripcion"
+                android:inputType="textMultiLine|textCapSentences"
+                android:minLines="3" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Botones fijos abajo, fuera del ScrollView, siempre visibles -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:padding="16dp">
 
         <Button
             android:id="@+id/btnCancelar"
